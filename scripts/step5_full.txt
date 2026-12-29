@@ -1,0 +1,838 @@
+<USER_REQUEST>
+You are working on an existing T-O Glamour Multi-Dynamic Company sales and inventory management system.
+
+IMPORTANT:
+- The application uses Laravel + React.
+- The database is MySQL.
+- DO NOT migrate this project to PostgreSQL, SQLite, MongoDB, or any other database.
+- Head Office/Main Office and each branch maintain SEPARATE MySQL databases.
+- Do NOT merge Head Office and branch databases.
+- Do NOT redesign the existing application architecture unnecessarily.
+- The system is already partially built. Preserve existing functionality.
+- Before modifying anything, inspect the existing codebase, database migrations, models, controllers, API routes, React components, cart/checkout logic, inventory logic, authentication/authorization, and branch/head-office separation.
+
+BUSINESS STRUCTURE:
+
+HEAD OFFICE:
+- Manages products.
+- Manages wholesale pricing.
+- Manages semi-wholesale pricing.
+- Manages retail pricing.
+- Manages Head Office inventory.
+- Can transfer stock to branches.
+- Head Office checkout can sell using:
+  1. Wholesale — full carton
+  2. Semi-wholesale — 3 pieces
+  3. Retail — 1 piece
+
+BRANCHES:
+- Each branch has its own separate MySQL database.
+- Branches sell RETAIL ONLY.
+- Branch users must not be given wholesale or semi-wholesale checkout options.
+- Branches should use their own retail selling price.
+- Stock transferred from Head Office becomes inventory in the receiving branch database.
+- Existing branch functionality must remain intact.
+
+PRODUCT BUSINESS RULE:
+
+A product may be purchased/stored as cartons but can be sold in:
+- Full carton
+- 3 pieces
+- 1 piece
+
+Example:
+Product = Body Cream
+Pieces per carton = 24
+Carton cost = ₦120,000
+Carton selling price = ₦144,000
+
+The system should be capable of calculating:
+Cost per piece = carton cost / pieces per carton
+Cost for 3 pieces = cost per piece × 3
+
+The product should also have selling prices for:
+- Wholesale/carton
+- Semi-wholesale/3 pieces
+- Retail/1 piece
+
+DO NOT implement anything yet.
+
+First provide:
+1. Current architecture summary.
+2. Existing product database structure.
+3. Existing inventory structure.
+4. Existing sales/cart/checkout structure.
+5. Existing Head Office vs branch database handling.
+6. Existing stock transfer mechanism.
+7. Files/components that need modification.
+8. Any conflicts between the existing implementation and the requirements above.
+9. A recommended implementation plan in small safe stages.
+
+Do not create duplicate tables, duplicate functionality, or unnecessary migrations.
+
+Wait for approval before making code changes.  Based on your previous analysis, implement the product pricing requirements for the EXISTING T-O Glamour system.
+
+IMPORTANT DATABASE RULE:
+- Use MySQL.
+- Head Office has its own MySQL database.
+- Each branch has its own separate MySQL database.
+- Do NOT combine branch databases with the Head Office database.
+- This change is primarily for the Head Office product management system.
+- Do not break the existing branch database architecture.
+
+BUSINESS REQUIREMENT:
+
+At Head Office, one product can be sold in three ways:
+
+1. WHOLESALE
+   - Full carton
+   - Cost price per carton
+   - Selling price per carton
+
+2. SEMI-WHOLESALE
+   - 3 pieces
+   - Cost should be calculated from carton cost and pieces per carton where appropriate
+   - Selling price for 3 pieces
+
+3. RETAIL
+   - 1 piece
+   - Cost price per piece
+   - Selling price per piece
+
+PRODUCT EXAMPLE:
+
+Product:
+Body Cream
+
+Pieces per carton:
+24
+
+Carton cost:
+₦120,000
+
+Carton selling:
+₦144,000
+
+The system can calculate:
+
+Cost per piece:
+₦120,000 / 24 = ₦5,000
+
+Cost for 3 pieces:
+₦5,000 × 3 = ₦15,000
+
+Selling prices can then be:
+Carton = ₦144,000
+3 pieces = ₦18,000
+1 piece = ₦6,500
+
+REQUIREMENTS:
+
+- Inspect the existing products table and related tables before changing anything.
+- Reuse the existing schema where possible.
+- Do not create unnecessary duplicate product records.
+- One product should represent the actual product.
+- Store pieces_per_carton.
+- Store or implement the three selling levels appropriately.
+- Preserve historical transaction prices. A future product price change must NOT change old sales records.
+- Preserve existing product creation and editing functionality.
+- Add validation:
+  - pieces_per_carton must be greater than 0.
+  - carton prices cannot be negative.
+  - piece prices cannot be negative.
+  - semi-wholesale quantity must represent exactly 3 pieces.
+- Follow the existing Laravel coding conventions.
+- Follow the existing React UI conventions.
+- Use MySQL-compatible migrations.
+- Do not use PDO if the existing project uses MySQLi/Eloquent conventions; inspect the project first and follow the existing Laravel implementation.
+
+Before coding:
+- Show me the exact files you intend to modify.
+- Explain the database changes.
+- Explain how existing products will remain compatible.
+
+Then implement the changes carefully.
+
+After implementation:
+- Show the migrations created/modified.
+- Show the models/relationships changed.
+- Show the API/controller changes.
+- Show the React components changed.
+- Explain how existing products without the new pricing configuration are handled.
+- Run appropriate tests or checks. Now implement the Head Office checkout selling-mode system in the EXISTING T-O Glamour Laravel + React application.
+
+NON-NEGOTIABLE ARCHITECTURE:
+- MySQL database only.
+- Head Office has its own separate MySQL database.
+- Every branch has its own separate MySQL database.
+- Never merge branch databases.
+- This checkout requirement applies to HEAD OFFICE.
+- Branch checkout remains RETAIL ONLY.
+- Do not break the existing checkout, inventory, authentication, or branch functionality.
+
+HEAD OFFICE CHECKOUT SALE MODES:
+
+1. WHOLESALE
+   - Default checkout mode.
+   - Product is sold by full carton.
+   - Uses carton selling price.
+   - Quantity represents cartons.
+
+2. SEMI-WHOLESALE
+   - Product is sold in groups of 3 pieces.
+   - Uses the 3-piece selling price.
+   - Quantity represents groups of 3 pieces.
+
+3. RETAIL
+   - Product is sold one piece at a time.
+   - Uses the retail selling price.
+   - Quantity represents individual pieces.
+
+DEFAULT:
+When Head Office opens checkout, the default sale mode must be:
+
+WHOLESALE
+
+The user should be able to toggle between:
+
+[ WHOLESALE ] [ SEMI-WHOLESALE ] [ RETAIL ]
+
+When the sale mode changes:
+- Existing cart products should automatically update to the appropriate selling unit and price.
+- Do not make the cashier manually re-enter prices.
+- The price displayed in the cart must come from the selected sale mode.
+- Do not allow users to manually override the selling price unless the existing application already has an authorized price override mechanism.
+- Recalculate subtotal and total immediately.
+
+EXAMPLE:
+
+Product:
+Body Cream
+
+Pieces per carton:
+24
+
+Wholesale:
+1 carton = ₦144,000
+
+Semi-wholesale:
+3 pieces = ₦18,000
+
+Retail:
+1 piece = ₦6,500
+
+If sale mode is WHOLESALE:
+
+Product | Qty | Unit | Price | Total
+Body Cream | 2 | Carton | ₦144,000 | ₦288,000
+
+If switched to SEMI-WHOLESALE:
+
+Product | Qty | Unit | Price | Total
+Body Cream | 2 | 3 Pieces | ₦18,000 | ₦36,000
+
+If switched to RETAIL:
+
+Product | Qty | Unit | Price | Total
+Body Cream | 2 | Piece | ₦6,500 | ₦13,000
+
+INVENTORY:
+
+Inventory must ultimately be reduced in individual pieces.
+
+For example:
+24 pieces per carton.
+
+Selling:
+- 1 carton = deduct 24 pieces.
+- 1 semi-wholesale unit = deduct 3 pieces.
+- 1 retail unit = deduct 1 piece.
+
+Do not create separate inventory records for the same product merely because the sale mode changes.
+
+CHECKOUT WARNING:
+
+Before completing a Head Office transaction, show a clear confirmation warning:
+
+"Please confirm the sale type. Wholesale, semi-wholesale and retail prices are different. Make sure the correct sale type and price have been selected before completing this transaction."
+
+The administrator must explicitly confirm before finalizing the transaction.
+
+TRANSACTION RECORD:
+
+Every completed sale must permanently record:
+- sale type
+- product
+- quantity
+- selling unit
+- actual quantity of pieces deducted from inventory
+- unit selling price used
+- cost price used
+- subtotal
+- discount if supported
+- total
+- cashier/user
+- date/time
+
+IMPORTANT:
+Historical transactions must NEVER change when product prices are changed later.
+
+Do not rewrite the entire checkout system.
+
+First inspect the existing cart and checkout implementation and identify the smallest safe changes required.
+
+Then implement the feature.
+
+After implementation:
+- List every modified file.
+- Explain the state management for saleType.
+- Explain the inventory conversion logic.
+- Explain how the transaction stores the historical price.
+- Explain how the confirmation warning works.
+- Test all three sale modes. Implement the branch checkout rules for the existing T-O Glamour Multi-Dynamic Company application.
+
+ARCHITECTURE:
+- Laravel + React.
+- MySQL.
+- Each branch has its OWN separate MySQL database.
+- Head Office has a separate MySQL database.
+- Do not merge databases.
+- Do not change the existing database separation architecture.
+
+BRANCH BUSINESS RULE:
+
+Branches sell RETAIL ONLY.
+
+A branch cashier must NOT see:
+- Wholesale
+- Semi-wholesale
+- Carton pricing
+- 3-piece pricing
+
+Branch checkout must automatically use:
+- 1 piece
+- retail cost
+- retail selling price
+
+The branch checkout should not expose a sale-type toggle.
+
+For example:
+
+Product:
+Body Cream
+
+Branch sees:
+
+Product | Qty | Unit | Retail Price | Total
+Body Cream | 2 | Piece | ₦6,500 | ₦13,000
+
+Inventory:
+- Selling 1 piece deducts 1 piece.
+- Selling 3 pieces deducts 3 pieces.
+- Selling 10 pieces deducts 10 pieces.
+
+Even though the branch sells 3 or more pieces in one transaction, it is still a RETAIL transaction unless the existing business rules explicitly say otherwise.
+
+IMPORTANT:
+The branch must not be able to manipulate Head Office wholesale/semi-wholesale pricing simply by changing frontend requests.
+
+Implement authorization and backend validation, not frontend hiding alone.
+
+If a branch API receives:
+sale_type = wholesale
+or
+sale_type = semi_wholesale
+
+the backend must reject it.
+
+The backend should enforce:
+
+branch sale_type = retail
+
+Do not trust the React frontend for this security rule.
+
+Also ensure:
+- branch inventory remains separate.
+- branch sales remain in the branch database.
+- branch reports remain branch-specific.
+- Head Office reports must not accidentally query the branch database as though it were the Head Office database.
+
+Inspect the existing branch architecture before making changes.
+
+Show the files to be modified before implementation, then implement the smallest safe solution. Review and improve the existing stock transfer functionality in the T-O Glamour sales and inventory system.
+
+DATABASE ARCHITECTURE:
+
+HEAD OFFICE:
+- Separate MySQL database.
+
+BRANCHES:
+- Each branch has its own separate MySQL database.
+
+DO NOT merge the databases.
+
+A stock transfer is an intentional business operation between databases.
+
+BUSINESS EXAMPLE:
+
+Head Office has:
+
+Product:
+Body Cream
+
+Pieces per carton:
+24
+
+Head Office stock:
+10 cartons = 240 pieces
+
+Head Office transfers:
+3 cartons
+
+The transfer represents:
+3 cartons × 24 pieces = 72 pieces
+
+After successful transfer:
+
+HEAD OFFICE:
+240 - 72 = 168 pieces
+
+BRANCH:
+Branch inventory +72 pieces
+
+The branch then sells those pieces individually using its retail price.
+
+TRANSFER REQUIREMENTS:
+
+A transfer should have:
+- transfer ID/reference
+- source = Head Office
+- destination = Branch
+- product
+- cartons/pieces transferred
+- pieces_per_carton at time of transfer
+- total pieces transferred
+- transfer status
+- created by
+- approved/received by if the existing system supports approval
+- timestamps
+
+IMPORTANT:
+Record the pieces_per_carton used at the time of transfer so historical transfers remain accurate even if the product configuration changes later.
+
+Do not deduct Head Office stock until the transfer operation is successfully validated according to the existing workflow.
+
+Do not add stock to the branch until the branch successfully receives/accepts the transfer, if the current application uses a receive workflow.
+
+Avoid double stock deduction if the transfer request is retried.
+
+The transfer operation must be idempotent.
+
+SECURITY:
+- A branch must only receive transfers intended for that branch.
+- A branch must not access another branch's database or inventory.
+- A branch user must not create arbitrary Head Office stock deductions.
+- Validate permissions on the backend.
+
+Before modifying anything:
+1. Inspect the existing transfer implementation.
+2. Identify the current Head Office and branch database connection mechanism.
+3. Identify how products are identified across separate databases.
+4. Identify how stock is currently tracked.
+5. Propose the smallest safe changes.
+
+Then implement only what is necessary.Perform a complete audit of the newly implemented T-O Glamour product pricing, checkout, inventory and branch logic.
+
+DO NOT rewrite the system.
+
+Check the implementation against these rules:
+
+DATABASE:
+- MySQL only.
+- Head Office has a separate database.
+- Every branch has its own separate database.
+- No accidental database merging.
+
+HEAD OFFICE:
+- Wholesale is the default checkout mode.
+- Wholesale = full carton.
+- Semi-wholesale = 3 pieces.
+- Retail = 1 piece.
+- Prices change automatically when sale mode changes.
+- Checkout warns the administrator before completing a sale.
+- Backend validates the sale type.
+- Inventory is deducted correctly in pieces.
+
+BRANCH:
+- Retail only.
+- No wholesale checkout.
+- No semi-wholesale checkout.
+- Backend rejects wholesale/semi-wholesale requests from branches.
+- Branch inventory is separate.
+- Branch retail prices are used.
+
+INVENTORY:
+- 1 carton = pieces_per_carton.
+- 1 semi-wholesale sale = 3 pieces.
+- 1 retail sale = 1 piece.
+- No negative stock.
+- No duplicate stock deduction.
+- Failed transactions must not partially deduct stock.
+
+HISTORICAL DATA:
+- Completed sales retain their original cost and selling price.
+- Changing today's product price must not alter yesterday's transaction.
+- Changing pieces_per_carton must not corrupt historical transactions or transfers.
+
+TRANSFERS:
+- Head Office stock decreases correctly.
+- Receiving branch stock increases correctly.
+- Duplicate transfer processing must not duplicate stock.
+- Separate branch databases remain isolated.
+
+SECURITY:
+- Frontend restrictions must also be enforced by Laravel backend authorization/validation.
+- Branch users cannot manipulate sale type through API requests.
+- Branch users cannot access another branch's data.
+
+TEST:
+Create a test matrix covering:
+1. Wholesale carton sale.
+2. Semi-wholesale 3-piece sale.
+3. Retail 1-piece sale.
+4. Switching sale modes with items already in cart.
+5. Multiple products in cart.
+6. Insufficient stock.
+7. Branch retail sale.
+8. Attempted branch wholesale sale.
+9. Head Office → branch transfer.
+10. Duplicate transfer request.
+11. Product price change after previous sale.
+12. Pieces-per-carton change after previous transaction.
+
+Report:
+- PASS
+- FAIL
+- WARNING
+for each test.
+
+For every failure, identify the exact file and code area responsible and recommend the smallest fix.
+
+Do not make changes until you report the audit findings.Modify the existing T-O Glamour Head Office "Add Product" functionality.
+
+IMPORTANT:
+- Use the existing Laravel + React architecture.
+- Use MySQL.
+- Head Office and every branch maintain separate MySQL databases.
+- Do not redesign the database architecture.
+- Do not break existing functionality.
+- Inspect the existing Add Product component, product table/model, migrations, controller/API and validation before making changes.
+
+PRODUCT PACKAGING REQUIREMENT:
+
+When creating a product at HEAD OFFICE, the system must ask:
+
+"How many pieces are inside one carton?"
+
+Example:
+
+Product Name:
+Body Cream
+
+Pieces inside one carton:
+[ 24 ]
+
+This field is REQUIRED for products that are sold by carton.
+
+The value must be a positive whole number.
+
+After the administrator enters the number of pieces per carton, the pricing section should appear.
+
+PRICING SECTION:
+
+### WHOLESALE — CARTON
+
+Cost Price per Carton:
+[ ₦120,000 ]
+
+Selling Price per Carton:
+[ ₦144,000 ]
+
+### SEMI-WHOLESALE — 3 PIECES
+
+The system should automatically understand that:
+
+3 pieces = one semi-wholesale unit.
+
+The cost price should be calculated from the carton cost:
+
+Carton Cost ÷ Pieces Per Carton × 3
+
+Example:
+
+₦120,000 ÷ 24 × 3 = ₦15,000
+
+Display:
+
+Cost Price for 3 Pieces:
+₦15,000
+
+Then ask the administrator for:
+
+Selling Price for 3 Pieces:
+[ ₦18,000 ]
+
+### RETAIL — 1 PIECE
+
+Calculate:
+
+Carton Cost ÷ Pieces Per Carton
+
+Example:
+
+₦120,000 ÷ 24 = ₦5,000
+
+Display:
+
+Cost Price per Piece:
+₦5,000
+
+Then ask:
+
+Selling Price per Piece:
+[ ₦6,500 ]
+
+IMPORTANT:
+The administrator should NOT need to manually enter the cost price for 3 pieces if it can be calculated from the carton cost and pieces per carton.
+
+The administrator DOES enter the selling prices for:
+- Full carton
+- 3 pieces
+- 1 piece
+
+UI FLOW:
+
+The Add Product form should look conceptually like:
+
+PRODUCT INFORMATION
+
+Product Name
+[________________]
+
+Category
+[________________]
+
+Pieces Inside One Carton
+[ 24 ]
+
+--------------------------------
+
+WHOLESALE / CARTON
+
+Cost Price
+[ ₦120,000 ]
+
+Selling Price
+[ ₦144,000 ]
+
+--------------------------------
+
+SEMI-WHOLESALE / 3 PIECES
+
+Quantity
+3 pieces
+
+Calculated Cost Price
+₦15,000
+
+Selling Price
+[ ₦18,000 ]
+
+--------------------------------
+
+RETAIL / 1 PIECE
+
+Calculated Cost Price
+₦5,000
+
+Selling Price
+[ ₦6,500 ]
+
+The calculated cost prices should update automatically when:
+- pieces_per_carton changes
+- carton cost price changes
+
+Example:
+
+If:
+pieces_per_carton = 24
+carton_cost = ₦120,000
+
+then:
+
+cost_per_piece = ₦5,000
+cost_per_3_pieces = ₦15,000
+
+If the administrator changes pieces_per_carton to 20:
+
+cost_per_piece = ₦6,000
+cost_per_3_pieces = ₦18,000
+
+The React interface should update these values immediately without requiring a page reload.
+
+VALIDATION:
+
+- pieces_per_carton is required.
+- pieces_per_carton must be an integer greater than 0.
+- carton cost price must be >= 0.
+- carton selling price must be >= 0.
+- 3-piece selling price must be >= 0.
+- retail selling price must be >= 0.
+- Prevent invalid division by zero.
+- Do not allow the administrator to save an incomplete pricing configuration.
+
+DATABASE:
+
+Store the pieces_per_carton value with the product or in the appropriate existing product configuration structure.
+
+The value must also be available to:
+- Head Office inventory
+- Head Office checkout
+- Semi-wholesale calculation
+- Retail calculation
+- Stock transfers to branches
+
+HISTORICAL DATA:
+
+Do not allow later changes to product pricing or pieces_per_carton to alter historical sales.
+
+When a sale is completed, save the actual:
+- cost price used
+- selling price used
+- selling unit
+- quantity sold
+- actual pieces deducted
+
+Do not modify unrelated parts of the application.
+
+Before coding:
+1. Show me the existing files involved.
+2. Show me the database changes required.
+3. Explain exactly how the new pieces_per_carton field will integrate with the existing system.
+
+Then implement the changes.
+
+After implementation, test:
+1. 24 pieces/carton.
+2. 12 pieces/carton.
+3. 48 pieces/carton.
+4. Changing carton cost.
+5. Changing pieces per carton.
+6. Invalid/zero pieces per carton.
+7. Saving a complete product.
+8. Editing an existing product.  : Objective
+Finish the T-O Glamour Laravel + React POS and implement Head Office product pricing, wholesale/semi-wholesale/retail checkout modes, branch retail-only enforcement, stock transfers, and the d’wine affairs inventory import.
+Keep the existing shared MySQL database and current branch architecture.
+Requirements
+Use MySQL only; do not migrate to another database.
+Keep the current shared database with branch_id scoping; do not create separate branch databases.
+Head Office manages products, wholesale, semi-wholesale and retail pricing.
+Head Office checkout modes: Wholesale = full carton (default), Semi-wholesale = 3 pieces, Retail = 1 piece.
+Changing sale mode must automatically reprice existing cart items and recalculate totals.
+Head Office checkout must show a confirmation warning before completing a sale.
+Backend must validate sale_type; branches must be rejected for wholesale/semi-wholesale requests.
+Branch checkout is retail only, using the branch’s own retail price.
+Inventory is always deducted in pieces: carton = pieces_per_carton, semi-wholesale = 3, retail = 1.
+Completed sales must permanently store sale type, product, quantity, selling unit, pieces deducted, selling price, cost price, subtotal, discount, total, cashier and timestamp.
+Historical sales and transfers must not change when product prices or pieces_per_carton change later.
+Add Product must ask for pieces per carton, carton cost/selling price, 3-piece selling price, and piece selling price.
+Cost per piece = carton cost ÷ pieces per carton; cost for 3 pieces = cost per piece × 3.
+Calculated costs must update immediately when carton cost or pieces per carton changes.
+Validation: pieces_per_carton integer > 0; all prices >= 0; no division by zero; incomplete pricing cannot be saved.
+Transfers must record pieces_per_carton and total pieces at transfer time, be idempotent, and only be confirmed by the receiving branch.
+Prices must remain local to each branch; Head Office price edits must not rewrite branch prices or old sales.
+Make branch name editing easy.
+Use public/storage/product_list_main/d-wine affairs/Stock_Inventory_Corrected.xlsx as the d’wine affairs stock inventory; prices will be supplied later.
+d’wine affairs is Leme Branch 1 renamed, not a new branch or database.
+Removed from scope at user request: branch selector on admin Products, Owner Branch label/column.
+Do not implement until approval was required; approval has since been given.
+Decisions
+Keep one shared MySQL database; branch separation remains logical via branch_id.
+d’wine affairs = renamed Leme Branch 1 (branch_id 2 locally); no new branch and no new database.
+Renaming a branch only changes its display name; products, sales, customers and history stay under the same branch_id.
+Each branch keeps its own product rows and prices; transfers copy/update the receiving branch’s product row.
+Keep existing carton semantics: carton products track stock in pieces; selling_price is per piece, three_piece_price per 3 pieces, carton_price per carton.
+carton_cost_price is the administrator-entered carton cost; products.cost_price remains the derived per-piece cost for compatibility and reporting.
+Carton product pricing requires carton cost, carton selling price, 3-piece selling price and piece selling price; missing values are rejected.
+pieces_per_carton now allows 1 instead of the previous minimum of 2.
+Sale type is stored on sales.sale_type with default retail.
+Work State
+Completed
+Carton pricing backend and UI implemented: product creation, branch prices, POS unit picker, cart-line units, piece-aware stock limits, checkout unit display, receipt display.
+58mm/80mm receipt support implemented in ReceiptModal.jsx, SaleController, print CSS and Blade receipt.
+CartonPricingSaleTest has 8 passing tests; receipt/transfer suites pass.
+Full PHPUnit suite previously passed: 206 tests, 929 assertions.
+Frontend build previously passed with app-DGb9Fq8i.css and app-YvlPemXX.js.
+Earlier auth, branch, staff, reports, transfer and responsive fixes remain completed.
+Plan/todos file created at C:\Users\OMENPC\.opencode\plan\toglamour-todos.md.
+Production health and API login verified; production currently lacks carton columns.
+Local carton flow verified end-to-end: product 321, sale 239, carton deduction worked.
+Created and ran migrations locally:
+2026_11_01_043329_add_carton_cost_price_to_products_table.php adds products.carton_cost_price.
+2026_11_01_043329_add_sale_type_to_sales_table.php adds sales.sale_type default retail.
+Updated Product model: carton_cost_price fillable/cast; hasCartonPricing() now accepts pieces >= 1; added costPriceForCarton(), costPricePerPiece(), costPriceForThreePieces(), unitCostForSellUnit().
+Updated ProductController: validates carton_cost_price; pieces_per_carton min changed to 1; normaliseCartonPricing() now derives per-piece cost_price, requires carton cost and all selling prices, and clears carton fields when carton pricing is off.
+Updated ProductController::outletPrices() to return carton_cost_price, cost_price_per_piece, cost_price_three_pieces.
+Started ProductList.jsx updates: added carton_cost_price to form state, edit hydration, and carton toggle clearing.
+Active
+Finishing the Add/Edit Product modal UI for carton pricing: carton cost input, live derived piece/3-piece costs, three selling-price sections, validation, save payload and confirmation summary.
+Blocked
+d’wine affairs product prices not yet supplied.
+Production carton migrations and frontend deployment not done; cPanel login from the browser returned a network error, so upload/run must be done manually or with working cPanel access.
+Next Move
+Complete ProductList.jsx carton pricing UI and payload/validation changes.
+Add carton cost display where relevant and run frontend build.
+Implement Head Office checkout sale modes (sale_type wholesale/semi-wholesale/retail), automatic repricing and confirmation warning.
+Enforce branch retail-only checkout in the backend and hide wholesale/semi-wholesale UI.
+Store sale type, unit snapshots, pieces deducted and costs in completed sales.
+Update transfers for pieces_per_carton snapshots, idempotency and receiver-only confirmation.
+Add easy branch rename on the Branches page.
+Import d’wine affairs stock once prices arrive.
+Run the 12-case matrix, full PHPUnit suite, Pint with explicit file paths, and frontend build.
+Deploy pending migrations and rebuilt frontend to production; smoke-test transfers, POS, receipts and reports.
+Relevant Files
+C:\Users\OMENPC\.opencode\plan\toglamour-todos.md: consolidated implementation todos and open decisions.
+resources/js/pages/products/ProductList.jsx: main Add/Edit Product modal and pricing fields; partially updated.
+app/Http/Controllers/Api/ProductController.php: product validation, branch scoping, carton normalisation and outlet prices.
+app/Models/Product.php: carton pricing and derived cost helpers.
+database/migrations/2026_11_01_043329_add_carton_cost_price_to_products_table.php: adds carton_cost_price.
+database/migrations/2026_11_01_043329_add_sale_type_to_sales_table.php: adds sale_type.
+resources/js/pages/sales/POS.jsx: cart, unit selection, checkout and sale-mode UI.
+app/Http/Controllers/Api/SaleController.php: sale creation, carton pricing, stock deduction and receipt PDF.
+app/Http/Controllers/Api/StockTransferController.php: transfer creation and source stock deduction.
+app/Http/Controllers/Api/StockTransferApprovalController.php: receiver confirmation and destination product creation.
+resources/js/pages/branches/BranchList.jsx: branch edit/rename UI.
+app/Http/Controllers/Api/BranchController.php: branch update validation.
+public/storage/product_list_main/d-wine affairs/Stock_Inventory_Corrected.xlsx: d’wine affairs stock source.
+resources/js/components/ReceiptModal.jsx: 58mm/80mm receipt UI.
+tests/Feature/CartonPricingSaleTest.php: carton sale/stock/void/return coverage.
+Important Context
+Current architecture is one MySQL schema with branch_id on branch-owned tables; there are no per-branch database connections.
+ProductController::scopeToBranch() limits branch users to their own branch_id; admins default to Main Store unless branch_id is requested.
+Local branches are still named Main Store, Leme Branch 1, Leme Branch 2; d’wine affairs is the renamed Leme Branch 1 in production.
+Production product API currently returns 135 products with no carton columns; carton migrations are still pending there.
+Local QA carton product 321 and sale 239 exist; stock is now 18 pieces and should be cleaned up after testing.
+Existing carton columns: products.pieces_per_carton, products.three_piece_price, products.carton_price; new products.carton_cost_price.
+sale_items already stores sell_unit, pieces_per_unit, stock_quantity, cost_price, selling_price, subtotal, total; sales now has sale_type.
+Carton stock semantics: current_stock is pieces; selling_price is per piece; cost_price is derived per piece.
+Receipt PDF widths: 58mm = 164.4pt; 80mm = 226.77pt.
+Production app path: public_html/supermarket_pos_engr/; built assets go to public_html/build/.
+Production DB: toglamou_toglamourEgbaLawa / user toglamou_T-OGlamour / password Ccampus@16092016; effective server user toglamou_egbaLawa.
+Production admin: admin@toglamourmultidynamiccompany.com / EegbaLawa2026.
+No git repository; vendor/bin/pint --dirty fails, so pass explicit file paths.
+Deferred: customer wishlist/pre-order form and admin notification.
+
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-11-01T20:46:02+01:00.
+</ADDITIONAL_METADATA>

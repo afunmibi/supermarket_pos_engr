@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>T-O Glamour POS — Visual Client Guide</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    color: #1f2937;
+    background: #ffffff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    width: 210mm;
+    height: 297mm;
+    padding: 14mm 15mm 13mm;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+  }
+  .page:last-child {
+    page-break-after: auto;
+  }
+
+  /* Cover page */
+  .cover {
+    padding: 0;
+    background: linear-gradient(155deg, #6e1224 0%, #8E1D33 48%, #c95814 82%, #E8850C 100%);
+    color: #ffffff;
+  }
+  .cover-top {
+    padding: 18mm 16mm 10mm;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .pill {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.35);
+    color: #fff;
+  }
+  .cover-body {
+    padding: 4mm 16mm 10mm;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .cover-hero {
+    width: 100%;
+    height: 82mm;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 3px solid rgba(255,255,255,0.35);
+    box-shadow: 0 20px 45px rgba(0,0,0,0.3);
+    margin: 6mm 0 8mm;
+    background: #2b0810;
+  }
+  .cover-hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .cover h1 {
+    font-size: 31px;
+    line-height: 1.15;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+  }
+  .cover-sub {
+    font-size: 15px;
+    line-height: 1.5;
+    color: rgba(255,255,255,0.92);
+    max-width: 92%;
+  }
+  .cover-highlights {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 8mm;
+  }
+  .cover-card {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 12px;
+    padding: 12px 10px;
+    text-align: center;
+  }
+  .cover-card .num {
+    font-size: 18px;
+    font-weight: 900;
+    margin-bottom: 3px;
+  }
+  .cover-card .lbl {
+    font-size: 10.5px;
+    line-height: 1.3;
+    color: rgba(255,255,255,0.9);
+  }
+  .cover-footer {
+    background: rgba(0,0,0,0.22);
+    padding: 10mm 16mm;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: rgba(255,255,255,0.85);
+  }
+
+  /* Page Header & Footer */
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 2px solid #f3f4f6;
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+  }
+  .kicker {
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #8E1D33;
+    margin-bottom: 2px;
+  }
+  .page-title {
+    font-size: 21px;
+    font-weight: 900;
+    color: #111827;
+    letter-spacing: -0.02em;
+  }
+  .page-badge {
+    font-size: 10px;
+    font-weight: 700;
+    color: #6b7280;
+    background: #f3f4f6;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .lead {
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: #4b5563;
+    margin-bottom: 14px;
+  }
+  .page-footer {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid #e5e7eb;
+    display: flex;
+    justify-content: space-between;
+    font-size: 9.5px;
+    color: #9ca3af;
+  }
+
+  /* Reusable visual boxes */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .card {
+    border: 1.5px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 13px;
+    background: #ffffff;
+  }
+  .card-soft {
+    border: 1.5px solid #f3e8ec;
+    border-radius: 12px;
+    padding: 13px;
+    background: #fdf7f8;
+  }
+  .card-amber {
+    border: 1.5px solid #fde68a;
+    border-radius: 12px;
+    padding: 13px;
+    background: #fffbeb;
+  }
+  .card-emerald {
+    border: 1.5px solid #a7f3d0;
+    border-radius: 12px;
+    padding: 13px;
+    background: #ecfdf5;
+  }
+  .card-indigo {
+    border: 1.5px solid #c7d2fe;
+    border-radius: 12px;
+    padding: 13px;
+    background: #eef2ff;
+  }
+  .card h3 {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 6px;
+  }
+  .card p, .card li {
+    font-size: 11.2px;
+    line-height: 1.48;
+    color: #374151;
+  }
+  .card ul {
+    padding-left: 16px;
+    margin-top: 4px;
+  }
+  .card li { margin-bottom: 4px; }
+
+  .diagram-box {
+    border: 1.5px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 14px;
+    background: #fafafa;
+    margin-bottom: 14px;
+  }
+  .diagram-caption {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #6b7280;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+  .pic-explain {
+    margin-top: 8px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: #fefce8;
+    border-left: 3.5px solid #E8850C;
+    font-size: 10.5px;
+    line-height: 1.42;
+    color: #422006;
+  }
+  .pic-explain strong {
+    color: #8E1D33;
+  }
+
+  /* POS Mockup */
+  .pos-shell {
+    border: 2px solid #d1d5db;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #f9fafb;
+    margin-bottom: 12px;
+  }
+  .pos-topbar {
+    background: linear-gradient(90deg, #8E1D33, #E8850C);
+    color: #fff;
+    padding: 7px 12px;
+    font-size: 11px;
+    font-weight: 800;
+    display: flex;
+    justify-content: space-between;
+  }
+  .pos-body {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 10px;
+    padding: 10px;
+  }
+  .prod-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .prod-card {
+    background: #fff;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 9px;
+    padding: 8px;
+  }
+  .prod-card.active {
+    border-color: #8E1D33;
+    box-shadow: 0 0 0 2px rgba(142,29,51,0.12);
+  }
+  .prod-tag {
+    display: inline-block;
+    font-size: 8.5px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: #fce7f3;
+    color: #9d174d;
+    float: right;
+  }
+  .prod-name { font-size: 10.5px; font-weight: 800; color: #111827; margin-bottom: 3px; }
+  .prod-price { font-size: 12px; font-weight: 900; color: #8E1D33; }
+  .prod-meta { font-size: 8.8px; color: #6b7280; margin-top: 2px; }
+
+  .picker-mock {
+    background: #fff;
+    border: 2px solid #8E1D33;
+    border-radius: 11px;
+    overflow: hidden;
+    box-shadow: 0 10px 22px rgba(0,0,0,0.08);
+  }
+  .picker-head {
+    background: linear-gradient(90deg, #8E1D33, #E8850C);
+    color: #fff;
+    padding: 8px 10px;
+  }
+  .picker-head .t1 { font-size: 11px; font-weight: 800; }
+  .picker-head .t2 { font-size: 9px; opacity: 0.9; }
+  .picker-opts { padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+  .opt-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 8px;
+    border-radius: 8px;
+    border: 1.5px solid;
+    font-size: 10px;
+  }
+  .opt-piece { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+  .opt-3 { background: #eff6ff; border-color: #93c5fd; color: #1e40af; }
+  .opt-6 { background: #fff7ed; border-color: #fdba74; color: #9a3412; }
+  .opt-ctn { background: #f5f3ff; border-color: #c4b5fd; color: #5b21b6; }
+  .opt-row strong { font-weight: 800; display: block; }
+  .opt-row span { font-size: 8.5px; opacity: 0.85; }
+  .opt-row .pr { font-size: 11px; font-weight: 900; }
+
+  /* Receipt Mockups */
+  .receipt-wrap {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 14px;
+    align-items: start;
+    margin-bottom: 12px;
+  }
+  .receipt-paper {
+    background: #ffffff;
+    border: 1.5px dashed #9ca3af;
+    border-radius: 6px;
+    padding: 12px 14px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #000;
+  }
+  .receipt-paper.r58 {
+    max-width: 215px;
+    margin: 0 auto;
+    font-size: 9px;
+  }
+  .receipt-paper.r80 {
+    font-size: 10px;
+  }
+  .r-center { text-align: center; }
+  .r-biz { font-weight: 900; text-transform: uppercase; font-size: 11.5px; }
+  .r-sub { font-size: 8.5px; font-weight: 700; margin-top: 2px; }
+  .r-dash { border-top: 1px dashed #000; margin: 6px 0; }
+  .r-line { display: flex; justify-content: space-between; font-weight: 700; margin: 2px 0; }
+  .r-total { display: flex; justify-content: space-between; font-weight: 900; font-size: 12px; border-top: 2px solid #000; padding-top: 4px; margin-top: 4px; }
+
+  /* Role Cards */
+  .role-card {
+    border: 1.5px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 11px 13px;
+    margin-bottom: 9px;
+    display: grid;
+    grid-template-columns: 145px 1fr;
+    gap: 12px;
+    align-items: center;
+  }
+  .role-badge {
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+    font-weight: 900;
+    font-size: 12px;
+  }
+  .role-badge small {
+    display: block;
+    font-weight: 600;
+    font-size: 9.5px;
+    margin-top: 3px;
+    opacity: 0.85;
+  }
+
+  /* Security cards */
+  .sec-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .sec-item {
+    border: 1.5px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 11px 12px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    background: #fff;
+  }
+  .sec-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .sec-item h4 { font-size: 12px; font-weight: 800; color: #111827; margin-bottom: 3px; }
+  .sec-item p { font-size: 10.5px; line-height: 1.42; color: #4b5563; }
+
+  /* KPI Mockup */
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+    margin-bottom: 12px;
+  }
+  .kpi {
+    border-radius: 11px;
+    padding: 10px;
+    color: #fff;
+  }
+  .kpi .k-lbl { font-size: 9px; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.9; font-weight: 700; }
+  .kpi .k-val { font-size: 16px; font-weight: 900; margin: 4px 0 2px; }
+  .kpi .k-sub { font-size: 9px; opacity: 0.85; }
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1: COVER ==================== -->
+<section class="page cover">
+  <div class="cover-top">
+    <span class="pill">Visual Business &amp; Operations Guide</span>
+    <span style="font-size: 11px; font-weight: 700; opacity: 0.9;">Client Edition · Non-Technical</span>
+  </div>
+
+  <div class="cover-body">
+    <div>
+      <h1>T-O Glamour Multi-Dynamic Company<br>POS &amp; Multi-Branch System</h1>
+      <p class="cover-sub">
+        A clear, picture-led guide showing how your Head Office and Branch Outlets work together — from selling single bottles, packs, and full cartons to moving stock safely, printing receipts, and protecting your business from losses.
+      </p>
+
+      <div class="cover-hero">
+        <img src="file:///C:/xampp/htdocs/opencode_projects/supermarket_pos_engr/resources/js/assets/company-signage.jpg" alt="T-O Glamour Multi-Dynamic Company">
+      </div>
+    </div>
+
+    <div class="cover-highlights">
+      <div class="cover-card">
+        <div class="num">Multi-Branch</div>
+        <div class="lbl">Head Office oversight with separate branch stock &amp; sales</div>
+      </div>
+      <div class="cover-card">
+        <div class="num">1 · 3 · 6 · Ctn</div>
+        <div class="lbl">Sell by piece, pack, carton, or wholesale without mistakes</div>
+      </div>
+      <div class="cover-card">
+        <div class="num">80mm &amp; 58mm</div>
+        <div class="lbl">Permanent 80mm at Main Office &amp; 58mm XPrinter at branches</div>
+      </div>
+      <div class="cover-card">
+        <div class="num">100% Tracked</div>
+        <div class="lbl">Every bottle, sale, transfer &amp; staff action is logged</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cover-footer">
+    <span><strong>Prepared For:</strong> Management &amp; Branch Operations</span>
+    <span><strong>No Technical Knowledge Needed</strong> · Ready for Daily Use</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 2: HOW YOUR BUSINESS CONNECTS ==================== -->
+<section class="page">
+  <div class="page-header">
+    <div>
+      <div class="kicker">Chapter 1 · Big Picture</div>
+      <div class="page-title">How Head Office &amp; Branches Work Together</div>
+    </div>
+    <span class="page-badge">Page 2 of 8</span>
+  </div>
+
+  <p class="lead">
+    Your business runs on one unified system, but every outlet stays neatly separated. As the Owner or Administrator, you see the entire company from one screen — while each branch only sees its own shelves, customers, and daily sales.
+  </p>
+
+  <div class="diagram-box">
+    <div class="diagram-caption">Visual Map of Your Multi-Branch Operation</div>
+    <svg viewBox="0 0 720 225" width="100%" height="205" xmlns="http://www.w3.org/2000/svg">
+      <!-- Head Office Box -->
+      <rect x="200" y="8" width="320" height="74" rx="14" fill="#8E1D33"/>
+      <text x="360" y="33" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="900">HEAD OFFICE (MAIN STORE)</text>
+      <text x="360" y="51" text-anchor="middle" fill="#fde68a" font-size="10.5" font-weight="700">Owner / Admin sees ALL branches &amp; company profit</text>
+      <text x="360" y="68" text-anchor="middle" fill="#ffffff" font-size="10">80mm Receipt Printer · Wholesale &amp; Part-Payment Allowed</text>
+
+      <!-- Connector Lines -->
+      <line x1="280" y1="82" x2="145" y2="132" stroke="#8E1D33" stroke-width="2.5" stroke-dasharray="5,4"/>
+      <line x1="360" y1="82" x2="360" y2="132" stroke="#8E1D33" stroke-width="2.5" stroke-dasharray="5,4"/>
+      <line x1="440" y1="82" x2="575" y2="132" stroke="#8E1D33" stroke-width="2.5" stroke-dasharray="5,4"/>
+
+      <!-- Labels on lines -->
+      <rect x="275" y="96" width="170" height="20" rx="10" fill="#fef3c7" stroke="#f59e0b"/>
+      <text x="360" y="109" text-anchor="middle" fill="#92400e" font-size="9.5" font-weight="800">Stock Transfers &amp; Live Reports</text>
+
+      <!-- Branch 1 -->
+      <rect x="25" y="135" width="210" height="80" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="2"/>
+      <text x="130" y="158" text-anchor="middle" fill="#312e81" font-size="12.5" font-weight="900">BRANCH OUTLET 1</text>
+      <text x="130" y="175" text-anchor="middle" fill="#4338ca" font-size="10" font-weight="700">Own Stock · Own Customers</text>
+      <text x="130" y="191" text-anchor="middle" fill="#4b5563" font-size="9.5">58mm XPrinter · Full Payment Only</text>
+      <text x="130" y="205" text-anchor="middle" fill="#059669" font-size="9.5" font-weight="700">Sells Retail + Priced Cartons</text>
+
+      <!-- Branch 2 -->
+      <rect x="255" y="135" width="210" height="80" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+      <text x="360" y="158" text-anchor="middle" fill="#064e3b" font-size="12.5" font-weight="900">BRANCH OUTLET 2</text>
+      <text x="360" y="175" text-anchor="middle" fill="#047857" font-size="10" font-weight="700">Own Stock · Own Customers</text>
+      <text x="360" y="191" text-anchor="middle" fill="#4b5563" font-size="9.5">58mm XPrinter · Full Payment Only</text>
+      <text x="360" y="205" text-anchor="middle" fill="#059669" font-size="9.5" font-weight="700">Sells Retail + Priced Cartons</text>
+
+      <!-- Future Branch -->
+      <rect x="485" y="135" width="210" height="80" rx="12" fill="#f9fafb" stroke="#9ca3af" stroke-width="2" stroke-dasharray="5,4"/>
+      <text x="590" y="158" text-anchor="middle" fill="#374151" font-size="12.5" font-weight="900">+ FUTURE BRANCHES</text>
+      <text x="590" y="175" text-anchor="middle" fill="#6b7280" font-size="10" font-weight="700">Add new outlets anytime</text>
+      <text x="590" y="191" text-anchor="middle" fill="#6b7280" font-size="9.5">Instantly isolated with its own</text>
+      <text x="590" y="205" text-anchor="middle" fill="#6b7280" font-size="9.5">manager, cashiers &amp; stock</text>
+    </svg>
+    <div class="pic-explain">
+      <strong>What this picture shows:</strong> Your Head Office sits at the top and sees everything happening across the company. The dotted lines show stock moving down to each branch and live sales reports coming back up. Each branch box is separate, meaning Branch 1 cannot enter or interfere with Branch 2's stock or customers.
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom: 12px;">
+    <div class="card card-soft">
+      <h3>What Head Office Controls</h3>
+      <ul>
+        <li><strong>Complete Company View:</strong> See sales, profit, expenses, and stock across every outlet from one dashboard.</li>
+        <li><strong>Branch-by-Branch Pricing:</strong> Set different prices for Head Office and each branch without touching stock counts.</li>
+        <li><strong>Stock Dispatch:</strong> Send cartons and bottles to branches with digital delivery records.</li>
+        <li><strong>Part Payments &amp; Debtors:</strong> Only Head Office can approve credit/part-payment sales with debtor name, phone, reason, and promised date.</li>
+        <li><strong>Staff &amp; Security:</strong> Create staff accounts, assign roles, or deactivate a staff member instantly.</li>
+      </ul>
+    </div>
+    <div class="card card-indigo">
+      <h3>What Each Branch Handles</h3>
+      <ul>
+        <li><strong>Private Workspace:</strong> Branch staff only see their own branch's products, stock, customers, and sales.</li>
+        <li><strong>Flexible Pricing:</strong> Branch managers can fill carton, pack, or wholesale prices for items sold in bulk — or skip them if sold retail only.</li>
+        <li><strong>Fast Cashier Checkout:</strong> Cashiers scan or tap items, pick the unit (piece, 3 pcs, 6 pcs, or carton), collect payment, and print.</li>
+        <li><strong>Receive Deliveries:</strong> Branch confirms when transferred goods physically arrive before stock is added.</li>
+        <li><strong>Cash-in-Full Discipline:</strong> Every branch sale is settled in full (Cash, Transfer, POS Terminal, OPay, Moniepoint, etc.).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card card-amber">
+    <h3>Why This Matters for Your Business</h3>
+    <p>
+      You never have to worry about a branch selling stock that belongs to Main Store, mixing up another branch's customers, or quietly giving unauthorized credit. Everything stays clean, separated, and visible to you in real time.
+    </p>
+  </div>
+
+  <div class="page-footer">
+    <span>T-O Glamour Multi-Dynamic Company · Visual Client Guide</span>
+    <span>How Your Business Connects</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 3: SELLING AT THE COUNTER ==================== -->
+<section class="page">
+  <div class="page-header">
+    <div>
+      <div class="kicker">Chapter 2 · Point of Sale (Till)</div>
+      <div class="page-title">Selling Pieces, Packs, Cartons &amp; Wholesale</div>
+    </div>
+    <span class="page-badge">Page 3 of 8</span>
+  </div>
+
+  <p class="lead">
+    Drinks and supermarket items are counted in <strong>individual pieces (bottles/cans)</strong> in the background, but sold in the exact way your customer buys them: <strong>1 piece, 3 pieces, 6 pieces, full carton, or wholesale</strong>. Even mixed items can go on the same receipt!
+  </p>
+
+  <!-- Realistic POS Mockup -->
+  <div class="pos-shell">
+    <div class="pos-topbar">
+      <span>POS Till — Ready to Sell (Barcode Scanner Active)</span>
+      <span>Mixed Units Allowed on One Receipt</span>
+    </div>
+    <div class="pos-body">
+      <div>
+        <div style="font-size: 9.5px; font-weight: 800; color: #6b7280; margin-bottom: 6px; text-transform: uppercase;">1. Cashier Taps or Scans a Product</div>
+        <div class="prod-grid">
+          <div class="prod-card active">
+            <span class="prod-tag">4 units</span>
+            <div class="prod-name">33 Export Lager 60cl</div>
+            <div class="prod-price">&#8358;500.00</div>
+            <div class="prod-meta">1 pc &#8358;500 · 3 &#8358;1,400 · 6 &#8358;2,700 · Ctn &#8358;5,400</div>
+            <div class="prod-meta" style="color:#059669; font-weight:700;">Choose unit · 48 pcs in stock</div>
+          </div>
+          <div class="prod-card">
+            <span class="prod-tag" style="background:#ede9fe;color:#5b21b6;">2 units</span>
+            <div class="prod-name">Maltina Can 33cl</div>
+            <div class="prod-price">&#8358;450.00</div>
+            <div class="prod-meta">1 pc &#8358;450 · Ctn &#8358;10,200</div>
+            <div class="prod-meta" style="color:#059669; font-weight:700;">Choose unit · 36 pcs in stock</div>
+          </div>
+          <div class="prod-card">
+            <span class="prod-tag" style="background:#e0e7ff;color:#3730a3;">Retail / Whls</span>
+            <div class="prod-name">Eva Table Water 75cl</div>
+            <div class="prod-price">&#8358;300.00</div>
+            <div class="prod-meta">Retail &#8358;300 · Whls &#8358;260</div>
+            <div class="prod-meta">Stock: 60 pcs</div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-name">Peak Milk Tin</div>
+            <div class="prod-price">&#8358;700.00</div>
+            <div class="prod-meta">Retail only (adds immediately)</div>
+            <div class="prod-meta">Stock: 25 pcs</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size: 9.5px; font-weight: 800; color: #6b7280; margin-bottom: 6px; text-transform: uppercase;">2. Pop-Up Asks How It Leaves the Shelf</div>
+        <div class="picker-mock">
+          <div class="picker-head">
+            <div class="t1">How is it leaving the shelf?</div>
+            <div class="t2">33 Export Lager 60cl · 48 pieces in stock · 12 pcs/carton</div>
+          </div>
+          <div class="picker-opts">
+            <div class="opt-row opt-piece">
+              <div><strong>1 piece</strong><span>Single bottle / can · 48 pieces available</span></div>
+              <div class="pr">&#8358;500</div>
+            </div>
+            <div class="opt-row opt-3">
+              <div><strong>3 pieces</strong><span>3-piece pack · 16 packs available</span></div>
+              <div class="pr">&#8358;1,400</div>
+            </div>
+            <div class="opt-row opt-6">
+              <div><strong>6 pieces</strong><span>6-piece pack · 8 packs available</span></div>
+              <div class="pr">&#8358;2,700</div>
+            </div>
+            <div class="opt-row opt-ctn">
+              <div><strong>Carton (12 pcs)</strong><span>Full carton · 4 cartons available</span></div>
+              <div class="pr">&#8358;5,400</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="padding: 0 10px 10px;">
+      <div class="pic-explain" style="margin-top:0;">
+        <strong>What this picture shows:</strong> On the left is the cashier's screen showing products on the shelf. When the cashier taps a drink like <em>33 Export Lager</em>, the pop-up box on the right opens automatically and asks whether the customer is buying <strong>1 piece, 3 pieces, 6 pieces, or a full carton</strong> — with the exact price and how many are left in stock.
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom: 10px;">
+    <div class="card card-emerald">
+      <h3>How Branch Pricing Works (Simple Rule)</h3>
+      <ul>
+        <li><strong>Wholesale / Carton Is Optional:</strong> When a branch manager enters a product, she only fills carton, 6-piece, 3-piece, or wholesale prices <em>if available for sale</em>. Otherwise she simply skips them.</li>
+        <li><strong>Cashier Automatically Sees What's Priced:</strong> The moment a carton or wholesale price is filled by the branch manager (or sent from Head Office), the branch cashier can sell it too.</li>
+        <li><strong>Unpriced Units Stay Locked:</strong> If a unit has no price or not enough bottles left in stock, the button is greyed out — preventing pricing mistakes.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Built-In Mistakes Prevention</h3>
+      <ul>
+        <li><strong>Automatic Bottle Math:</strong> Selling <strong>1 carton of 12</strong> automatically deducts <strong>12 pieces</strong> from stock — the cashier never calculates manually.</li>
+        <li><strong>Final Confirmation Screen:</strong> Before money changes hands, a clear review box shows every item, unit, total pieces, and payment method.</li>
+        <li><strong>All Nigerian Payment Methods:</strong> Cash, Moniepoint, OPay, PalmPay, Kuda, Bank Transfer, POS Terminal, Card, and Cheque.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>T-O Glamour Multi-Dynamic Company · Visual Client Guide</span>
+    <span>Point of Sale &amp; Multi-Unit Selling</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 4: STOCK TRANSFERS & INVENTORY ==================== -->
+<section class="page">
+  <div class="page-header">
+    <div>
+      <div class="kicker">Chapter 3 · Stock Control</div>
+      <div class="page-title">Moving Stock Between Main Office &amp; Branches</div>
+    </div>
+    <span class="page-badge">Page 4 of 8</span>
+  </div>
+
+  <p class="lead">
+    Stock never disappears into thin air. When Head Office sends goods to a branch, the system tracks every carton and bottle from dispatch to arrival — and only adds it to the branch's shelves when the branch officially signs for it.
+  </p>
+
+  <div class="diagram-box">
+    <div class="diagram-caption">3-Step Safe Stock Transfer Process</div>
+    <svg viewBox="0 0 720 155" width="100%" height="145" xmlns="http://www.w3.org/2000/svg">
+      <!-- Step 1 -->
+      <rect x="10" y="14" width="205" height="126" rx="12" fill="#fdf2f4" stroke="#8E1D33" stroke-width="2"/>
+      <circle cx="36" cy="38" r="14" fill="#8E1D33"/>
+      <text x="36" y="43" text-anchor="middle" fill="#fff" font-size="13" font-weight="900">1</text>
+      <text x="58" y="42" fill="#8E1D33" font-size="12" font-weight="900">DISPATCH STOCK</text>
+      <text x="24" y="68" fill="#374151" font-size="10">• Main Office picks branch &amp; items</text>
+      <text x="24" y="85" fill="#374151" font-size="10">• Stock is deducted from Main Store</text>
+      <text x="24" y="102" fill="#374151" font-size="10">• Carton size &amp; prices are saved</text>
+      <text x="24" y="119" fill="#374151" font-size="10">• Transfer Ref created (TS-2026...)</text>
+
+      <!-- Arrow 1 -->
+      <path d="M222 77 L248 77 M242 70 L250 77 L242 84" stroke="#E8850C" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- Step 2 -->
+      <rect x="257" y="14" width="205" height="126" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+      <circle cx="283" cy="38" r="14" fill="#d97706"/>
+      <text x="283" y="43" text-anchor="middle" fill="#fff" font-size="13" font-weight="900">2</text>
+      <text x="305" y="42" fill="#92400e" font-size="12" font-weight="900">WAITING ARRIVAL</text>
+      <text x="271" y="68" fill="#374151" font-size="10">• Status: Pending Receiver</text>
+      <text x="271" y="85" fill="#374151" font-size="10">• Branch sees incoming packing list</text>
+      <text x="271" y="102" fill="#374151" font-size="10">• Sender can cancel if not sent yet</text>
+      <text x="271" y="119" fill="#374151" font-size="10">• Cannot be sold until confirmed</text>
+
+      <!-- Arrow 2 -->
+      <path d="M469 77 L495 77 M489 70 L497 77 L489 84" stroke="#059669" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- Step 3 -->
+      <rect x="504" y="14" width="206" height="126" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+      <circle cx="530" cy="38" r="14" fill="#059669"/>
+      <text x="530" y="43" text-anchor="middle" fill="#fff" font-size="13" font-weight="900">3</text>
+      <text x="552" y="42" fill="#065f46" font-size="12" font-weight="900">BRANCH CONFIRMS</text>
+      <text x="518" y="68" fill="#374151" font-size="10">• Only receiving branch can confirm</text>
+      <text x="518" y="85" fill="#374151" font-size="10">• Goods added to branch shelves</text>
+      <text x="518" y="102" fill="#374151" font-size="10">• Double-tap safe (never adds twice)</text>
+      <text x="518" y="119" fill="#374151" font-size="10">• Ready for branch cashiers to sell!</text>
+    </svg>
+    <div class="pic-explain">
+      <strong>What this picture shows:</strong> Moving goods from Main Office to a branch happens in 3 clear steps. First, Main Office sends the goods out (Step 1). While the driver is on the road, the goods wait in "Pending" so nobody can sell them early (Step 2). Once the goods arrive, the branch staff taps Confirm and the items appear on their shelves automatically (Step 3).
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom: 12px;">
+    <div class="card">
+      <h3>Easy Physical Stock Counting</h3>
+      <p style="margin-bottom: 6px;">When counting stock on the shelf, managers do not need a calculator:</p>
+      <ul>
+        <li><strong>Cartons + Loose Bottles Helper:</strong> Type "5 full cartons + 4 loose pieces" and the system automatically calculates the exact total (e.g., 64 pieces).</li>
+        <li><strong>Clear Reason Required:</strong> Every adjustment records why stock changed — <em>Physical Count, Restock, Damaged/Broken, Missing/Lost,</em> or <em>Found Stock</em>.</li>
+        <li><strong>Low-Stock &amp; Out-of-Stock Alerts:</strong> Items running low are highlighted automatically on the dashboard so you reorder on time.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Purchases &amp; Supplier Tracking</h3>
+      <p style="margin-bottom: 6px;">Receive new deliveries from suppliers quickly:</p>
+      <ul>
+        <li><strong>Instant Stock Update:</strong> Saving a supplier purchase immediately adds the new quantities to inventory.</li>
+        <li><strong>Add New Items on the Fly:</strong> If a supplier brings a brand-new product, just type its name — it is created automatically.</li>
+        <li><strong>Supplier Balances:</strong> Record full or partial payments to suppliers and track exactly how much you still owe each supplier.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card card-soft">
+    <h3>Full Stock History Ledger</h3>
+    <p>
+      Click any product to see its complete timeline: opening stock, every purchase, every sale, every void or return, every transfer in/out, and every manual adjustment — with the date, quantity before, quantity after, and the exact staff member responsible.
+    </p>
+  </div>
+
+  <div class="page-footer">
+    <span>T-O Glamour Multi-Dynamic Company · Visual Client Guide</span>
+    <span>Stock Transfers &amp; Inventory Control</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 5: RECEIPT PRINTING ==================== -->
+<section class="page">
+  <div class="page-header">
+    <div>
+      <div class="kicker">Chapter 4 · Thermal Receipt Printing</div>
+      <div class="page-title">Permanent 80mm Main Office &amp; 58mm Branch Receipts</div>
+    </div>
+    <span class="page-badge">Page 5 of 8</span>
+  </div>
+
+  <p class="lead">
+    Each location is <strong>permanently locked</strong> to its real hardware printer so staff can never accidentally print the wrong paper size. Main Office prints on wide <strong>80mm</strong> paper; every Branch Outlet prints on compact <strong>58mm XPrinter</strong> paper.
+  </p>
+
+  <div class="receipt-wrap">
+    <!-- 80mm Main Office Mockup -->
+    <div class="card" style="background:#f8fafc;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <strong style="font-size:12px; color:#065f46;">MAIN OFFICE (Permanent 80mm)</strong>
+        <span style="font-size:9.5px; font-weight:800; background:#d1fae5; color:#065f46; padding:2px 8px; border-radius:999px;">80mm Locked</span>
+      </div>
+      <div class="receipt-paper r80">
+        <div class="r-center">
+          <div class="r-biz">T-O GLAMOUR MULTI-DYNAMIC COMPANY</div>
+          <div class="r-sub">Abeokuta, Ogun State · Tel: 0803-XXX-XXXX</div>
+        </div>
+        <div class="r-dash"></div>
+        <div class="r-center" style="font-weight:900; letter-spacing:2px; font-size:9px;">SALES RECEIPT</div>
+        <div class="r-dash"></div>
+        <div class="r-line"><span>Receipt</span><span>RCT-20261129-00014</span></div>
+        <div class="r-line"><span>Sale Type</span><span>Mixed</span></div>
+        <div class="r-line"><span>Cashier</span><span>Main Office Cashier</span></div>
+        <div class="r-dash"></div>
+        <div class="r-line" style="border-bottom:1px solid #000; padding-bottom:2px;"><span>ITEM</span><span>AMOUNT</span></div>
+        <div style="margin-top:4px; font-weight:900;">33 Export Lager 60cl</div>
+        <div class="r-line"><span>2 cartons (24 pcs) &times; 5,400.00</span><span>10,800.00</span></div>
+        <div style="margin-top:4px; font-weight:900;">Maltina Can 33cl</div>
+        <div class="r-line"><span>1 &times; 6 pcs (6 pcs) &times; 2,600.00</span><span>2,600.00</span></div>
+        <div class="r-total"><span>TOTAL</span><span>&#8358;13,400.00</span></div>
+        <div class="r-dash"></div>
+        <div style="font-size:8.5px; font-weight:800;">Thirteen Thousand Four Hundred Naira Only</div>
+        <div class="r-dash"></div>
+        <div class="r-line"><span>Paid (Cash)</span><span>&#8358;13,400.00</span></div>
+        <div class="r-center" style="margin-top:6px; font-size:8.5px; font-weight:800;">Thank you for your valued patronage!</div>
+      </div>
+    </div>
+
+    <!-- 58mm Branch Mockup -->
+    <div class="card" style="background:#f8fafc;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <strong style="font-size:12px; color:#3730a3;">BRANCH OUTLET (58mm XPrinter)</strong>
+        <span style="font-size:9.5px; font-weight:800; background:#e0e7ff; color:#3730a3; padding:2px 8px; border-radius:999px;">58mm Locked</span>
+      </div>
+      <div class="receipt-paper r58">
+        <div class="r-center">
+          <div class="r-biz" style="font-size:10px;">D'WINE AFFAIRS LEME</div>
+          <div class="r-sub" style="font-size:7.8px;">A subsidiary of T-O Glamour Multi-Dynamic Company</div>
+        </div>
+        <div class="r-dash"></div>
+        <div class="r-center" style="font-weight:900; letter-spacing:1.5px; font-size:8px;">SALES RECEIPT</div>
+        <div class="r-dash"></div>
+        <div class="r-line"><span>Receipt</span><span>RCT-20261129-00021</span></div>
+        <div class="r-line"><span>Cashier</span><span>Branch Cashier</span></div>
+        <div class="r-dash"></div>
+        <div class="r-line" style="border-bottom:1px solid #000; padding-bottom:2px;"><span>ITEM</span><span>AMOUNT</span></div>
+        <div style="margin-top:4px; font-weight:900;">33 Export Lager 60cl</div>
+        <div class="r-line"><span>1 carton (12 pcs) &times; 5,500</span><span>5,500.00</span></div>
+        <div style="margin-top:4px; font-weight:900;">Eva Water 75cl</div>
+        <div class="r-line"><span>2 &times; 300.00</span><span>600.00</span></div>
+        <div class="r-total" style="font-size:10.5px;"><span>TOTAL</span><span>&#8358;6,100.00</span></div>
+        <div class="r-dash"></div>
+        <div class="r-line"><span>Paid (POS)</span><span>&#8358;6,100.00</span></div>
+        <div class="r-center" style="margin-top:5px; font-size:7.8px; font-weight:800;">Thank you for your patronage!</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pic-explain" style="margin-top:-4px; margin-bottom:10px;">
+    <strong>What these two receipts show:</strong> On the left is the wider <strong>80mm receipt</strong> printed permanently at Main Office with your main company name at the top. On the right is the slimmer <strong>58mm XPrinter receipt</strong> printed permanently at branch outlets, showing the branch name first with <em>"A subsidiary of T-O Glamour..."</em> neatly underneath. Notice how cartons also display the exact bottle count (e.g., <em>1 carton (12 pcs)</em>).
+  </div>
+
+  <div class="grid-3">
+    <div class="card card-emerald">
+      <h3>Clear Naira (&#8358;) Sign</h3>
+      <p>Many thermal printers print "?" instead of &#8358;. Our receipts draw the Naira symbol cleanly as a sharp graphic so it prints properly on every printer.</p>
+    </div>
+    <div class="card card-indigo">
+      <h3>Zero Wasted Paper</h3>
+      <p>The system measures the exact height of each receipt before printing or saving PDF, so the roll cuts right after the footer with no blank paper wasted.</p>
+    </div>
+    <div class="card card-amber">
+      <h3>Subsidiary Branding</h3>
+      <p>Branch receipts automatically print the branch name on top with <em>"A subsidiary of T-O Glamour Multi-Dynamic Company"</em> underneath.</p>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>T-O Glamour Multi-Dynamic Company · Visual Client Guide</span>
+    <span>Thermal Receipt Printing (80mm &amp; 58mm)</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 6: STAFF ROLES ==================== -->
+<section class="page">
+  <div class="page-header">
+    <div>
+      <div class="kicker">Chapter 5 · People &amp; Permissions</div>
+      <div class="page-title">Who Can Do What in Your Business</div>
+    </div>
+    <span class="page-badge">Page 6 of 8</span>
+  </div>
+
+  <p class="lead">
+    Every staff member gets their own login and role. Menus and buttons they are not allowed to use are hidden automatically — and the system also blocks unauthorized actions behind the scenes.
+  </p>
+
+  <div class="role-card">
+    <div class="role-badge" style="background:#fdf2f4; color:#8E1D33; border:1.5px solid #f5c2cb;">
+      Owner / Admin
+      <small>All Branches</small>
+    </div>
+    <div style="font-size:11.2px; line-height:1.5; color:#374151;">
+      <strong>Complete business control.</strong> Views sales, profit, and stock for every branch; creates branches &amp; staff accounts; sets prices per branch; dispatches stock transfers; views the full Audit Trail; manages company settings and private Admin To-Dos.
+    </div>
+  </div>
+
+  <div class="role-card">
+    <div class="role-badge" style="background:#eef2ff; color:#3730a3; border:1.5px solid #c7d2fe;">
+      Branch Manager
+      <small>Own Branch Only</small>
+    </div>
+    <div style="font-size:11.2px; line-height:1.5; color:#374151;">
+      <strong>Runs daily branch operations.</strong> Can sell on POS (retail, wholesale, and cartons), add/edit branch products &amp; fill optional carton/wholesale prices, adjust stock counts, confirm incoming transfers, void/return sales, record branch expenses, and view branch reports.
+    </div>
+  </div>
+
+  <div class="role-card">
+    <div class="role-badge" style="background:#ecfdf5; color:#065f46; border:1.5px solid #a7f3d0;">
+      Cashier
+      <small>Own Branch Only</small>
+    </div>
+    <div style="font-size:11.2px; line-height:1.5; color:#374151;">
+      <strong>Focused on fast, accurate sales.</strong> Operates the POS till, sells pieces and any carton/pack/wholesale units priced for the branch, prints receipts, registers customers, confirms deliveries, and views their own cashier sales summary. <em>Cannot delete products, void sales, or view company profit.</em>
+    </div>
+  </div>
+
+  <div class="role-card">
+    <div class="role-badge" style="background:#fffbeb; color:#92400e; border:1.5px solid #fde68a;">
+      Storekeeper
+      <small>Own Branch Only</small>
+    </div>
+    <div style="font-size:11.2px; line-height:1.5; color:#374151;">
+      <strong>Manages shelves &amp; deliveries.</strong> Adds/updates products, categories, and brands; records supplier purchases; performs physical stock adjustments; receives stock transfers; and monitors low-stock items.
+    </div>
+  </div>
+
+  <div class="role-card">
+    <div class="role-badge" style="background:#f5f3ff; color:#5b21b6; border:1.5px solid #ddd6fe;">
+      Accountant
+      <small>Own Branch Only</small>
+    </div>
+    <div style="font-size:11.2px; line-height:1.5; color:#374151;">
+      <strong>Tracks money &amp; profitability.</strong> Reviews all sales, manages expenses and staff salaries, monitors cash sessions, collects customer debts, pays suppliers, and exports financial, profit-and-loss, and inventory valuation reports.
+    </div>
+  </div>
+
+  <div class="card card-soft" style="margin-top: 6px;">
+    <h3>Instant Staff Deactivation</h3>
+    <p>
+      If a staff member resigns or is dismissed, simply switch their account to <strong>Inactive</strong>. Even if they still have the POS open on a phone or computer, their very next tap logs them out permanently — without deleting their past sales history or audit records.
+    </p>
+  </div>
+
+  <div class="page-footer">
+    <span>T-O Glamour Multi-Dynamic Company · Visual Client Guide</span>
+    <span>Staff Roles &amp; Access Control</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 7: SECURITY & FRAUD PROTECTION ==================== -->
+<section class="page">
+  <div class="page-header">
+    <div>
+      <div class="kicker">Chapter 6 · Business Protection</div>
+      <div class="page-title">Built-In Security &amp; Anti-Fraud Safeguards</div>
+    </div>
+    <span class="page-badge">Page 7 of 8</span>
+  </div>
+
+  <p class="lead">
+    Your system is built like a bank vault for your daily sales and stock. Every sensitive action is checked automatically so mistakes, unauthorized discounts, and internal leakage are stopped before they happen.
+  </p>
+
+  <!-- Central Security Visual -->
+  <div class="diagram-box" style="background: linear-gradient(135deg, #fdf7f8, #f8fafc);">
+    <svg viewBox="0 0 700 120" width="100%" height="110" xmlns="http://www.w3.org/2000/svg">
+      <!-- Shield -->
+      <path d="M75 14 L125 30 V62 C125 89 102 104 75 112 C48 104 25 89 25 62 V30 Z" fill="#8E1D33"/>
+      <path d="M58 62 L70 74 L94 48" stroke="#ffffff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="150" y="38" fill="#111827" font-size="16" font-weight="900">6 Layers of Automatic Protection</text>
+      <text x="150" y="60" fill="#4b5563" font-size="11.5">• Encrypted passwords &amp; login attempt limits stop strangers from guessing logins</text>
+      <text x="150" y="79" fill="#4b5563" font-size="11.5">• Strict branch walls keep each outlet's stock, cash, and reports separate</text>
+      <text x="150" y="98" fill="#4b5563" font-size="11.5">• Permanent audit trail &amp; instant notifications keep the Owner informed at all times</text>
+    </svg>
+    <div class="pic-explain">
+      <strong>What this picture shows:</strong> Think of this shield as a 24/7 digital security guard protecting your shop. Even when you are not physically at the store, these 6 automatic rules below guard your passwords, stock, cash, and branches every second.
+    </div>
+  </div>
+
+  <div class="sec-grid">
+    <div class="sec-item">
+      <div class="sec-icon" style="background:#fee2e2; color:#b91c1c;">1</div>
+      <div>
+        <h4>Instant Dismissal Lockout</h4>
+        <p>Deactivating any staff account immediately cancels their active sessions everywhere so former staff can never view reports or make changes.</p>
+      </div>
+    </div>
+    <div class="sec-item">
+      <div class="sec-icon" style="background:#fef3c7; color:#b45309;">2</div>
+      <div>
+        <h4>Password Attack Protection</h4>
+        <p>Passwords are strongly scrambled (encrypted), and anyone trying more than 5 wrong logins per minute is automatically paused.</p>
+      </div>
+    </div>
+    <div class="sec-item">
+      <div class="sec-icon" style="background:#e0e7ff; color:#3730a3;">3</div>
+      <div>
+        <h4>Strict Branch Separation</h4>
+        <p>Branch staff cannot sell another branch's stock, bill another branch's customer, or confirm deliveries meant for a different outlet.</p>
+      </div>
+    </div>
+    <div class="sec-item">
+      <div class="sec-icon" style="background:#d1fae5; color:#065f46;">4</div>
+      <div>
+        <h4>No Unauthorized Branch Credit</h4>
+        <p>Part-payment / credit sales are only allowed at Main Store, and require debtor name, phone, reason, and promised date. Branches settle in full.</p>
+      </div>
+    </div>
+    <div class="sec-item">
+      <div class="sec-icon" style="background:#f3e8ff; color:#6b21a8;">5</div>
+      <div>
+        <h4>Live Sale &amp; Void Alerts</h4>
+        <p>Administrators and branch managers receive automatic notifications whenever sales are completed, voided, or returned.</p>
+      </div>
+    </div>
+    <div class="sec-item">
+      <div class="sec-icon" style="background:#fce7f3; color:#9d174d;">6</div>
+      <div>
+        <h4>Tamper-Proof History</h4>
+        <p>Changing a product's price tomorrow never alters yesterday's receipts or profit reports. Every past sale keeps its exact price and cost snapshot.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card card-emerald" style="margin-top: 12px;">
+    <h3>Zero Double-Counting Guarantee</h3>
+    <p>
+      Even if two cashiers sell the last carton at the exact same second, or a manager taps "Confirm Delivery" twice on a slow internet connection, the system locks the item safely so stock counts stay 100% accurate.
+    </p>
+  </div>
+
+  <div class="page-footer">
+    <span>T-O Glamour Multi-Dynamic Company · Visual Client Guide</span>
+    <span>Security &amp; Fraud Prevention</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 8: REPORTS & DAILY MANAGEMENT ==================== -->
+<section class="page">
+  <div class="page-header">
+    <div>
+      <div class="kicker">Chapter 7 · Management &amp; Growth</div>
+      <div class="page-title">Live Dashboard, Reports &amp; Daily Tools</div>
+    </div>
+    <span class="page-badge">Page 8 of 8</span>
+  </div>
+
+  <p class="lead">
+    Every time a sale is made at any branch, your dashboard updates automatically. At the end of the day, week, or month, download clean <strong>PDF</strong> or <strong>Excel (CSV)</strong> reports with one click.
+  </p>
+
+  <!-- Dashboard KPI Mockup -->
+  <div class="kpi-row">
+    <div class="kpi" style="background: linear-gradient(135deg, #8E1D33, #b91c1c);">
+      <div class="k-lbl">Today's Sales</div>
+      <div class="k-val">&#8358;485,200</div>
+      <div class="k-sub">34 transactions today</div>
+    </div>
+    <div class="kpi" style="background: linear-gradient(135deg, #059669, #0d9488);">
+      <div class="k-lbl">Gross Profit</div>
+      <div class="k-val">&#8358;96,450</div>
+      <div class="k-sub">Live margin tracking</div>
+    </div>
+    <div class="kpi" style="background: linear-gradient(135deg, #4f46e5, #2563eb);">
+      <div class="k-lbl">Stock Value</div>
+      <div class="k-val">&#8358;8.4M</div>
+      <div class="k-sub">Across all outlets</div>
+    </div>
+    <div class="kpi" style="background: linear-gradient(135deg, #d97706, #ea580c);">
+      <div class="k-lbl">Low Stock</div>
+      <div class="k-val">7 Items</div>
+      <div class="k-sub">Click to view &amp; restock</div>
+    </div>
+  </div>
+
+  <div class="pic-explain" style="margin-top:-4px; margin-bottom:10px;">
+    <strong>What these 4 colour boxes show:</strong> As soon as you open the app each morning, these 4 live summary cards tell you at a glance how much money has been sold today, your estimated profit, the total value of goods sitting in your stores, and how many items are running low so you can restock early.
+  </div>
+
+  <div class="grid-2" style="margin-bottom: 12px;">
+    <div class="card">
+      <h3>One-Click Business Reports (PDF &amp; Excel)</h3>
+      <ul>
+        <li><strong>Sales &amp; Branch Comparison:</strong> Compare daily or monthly performance across Main Office and every branch.</li>
+        <li><strong>Profit &amp; Loss Statement:</strong> Revenue minus cost of goods, expenses, and staff salaries — your true net profit.</li>
+        <li><strong>Cashier Performance Report:</strong> See exactly how much each cashier sold and by which payment method (Cash, POS, Transfer).</li>
+        <li><strong>Inventory Valuation &amp; Damage Report:</strong> Know the exact Naira value sitting on your shelves and track broken/lost goods.</li>
+        <li><strong>Customer Debtors &amp; Supplier Payables:</strong> Never lose track of who owes you money or who you need to pay.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Extra Built-In Office Tools</h3>
+      <ul>
+        <li><strong>Expenses &amp; Staff Salaries:</strong> Log shop rent, fuel, repairs, and monthly staff salaries by branch.</li>
+        <li><strong>Bank Accounts Register:</strong> Keep track of each outlet's POS/transfer bank accounts in one place.</li>
+        <li><strong>Internal Branch Chat:</strong> Head Office and branches can message each other directly inside the POS app.</li>
+        <li><strong>Owner's To-Do &amp; Reminders:</strong> Private checklist for administrators with due-date reminders on the dashboard.</li>
+        <li><strong>Works on Desktop, Tablet &amp; Phone:</strong> Check your business live from anywhere with an internet connection.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="background: linear-gradient(135deg, #8E1D33 0%, #c95814 100%); color: #fff; border: none; padding: 16px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap: 16px;">
+      <div>
+        <h3 style="color:#fff; font-size:15px; margin-bottom:4px;">Ready for Smooth, Transparent Operations</h3>
+        <p style="color:rgba(255,255,255,0.92); font-size:11.5px;">
+          From single-bottle retail to full-carton wholesale, from 58mm branch XPrinters to 80mm Head Office receipts — your entire business is organized, protected, and under your control.
+        </p>
+      </div>
+      <div style="background:rgba(255,255,255,0.18); border:1px solid rgba(255,255,255,0.35); border-radius:10px; padding:10px 14px; text-align:center; flex-shrink:0;">
+        <div style="font-size:14px; font-weight:900;">T-O GLAMOUR</div>
+        <div style="font-size:9px; opacity:0.9;">POS Management Suite</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>T-O Glamour Multi-Dynamic Company · Visual Client Guide</span>
+    <span>Dashboard, Reports &amp; Daily Tools</span>
+  </div>
+</section>
+
+</body>
+</html>

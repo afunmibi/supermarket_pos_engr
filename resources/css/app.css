@@ -1,0 +1,229 @@
+@import "tailwindcss";
+
+/*
+ * The interface is light-only: dark styles must never follow the operating system
+ * preference or they turn white-on-white. They apply only under an explicit .dark root.
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Brand — clean blue/white/light-blue palette */
+  --color-primary: #2563eb;
+  --color-primary-foreground: #ffffff;
+  --color-primary-soft: #eff6ff;
+  --color-primary-dark: #1d4ed8;
+
+  --color-secondary: #f1f5f9;
+  --color-secondary-foreground: #0f172a;
+
+  --color-muted: #f8fafc;
+  --color-muted-foreground: #64748b;
+
+  --color-accent: #3b82f6;
+  --color-accent-foreground: #ffffff;
+
+  --color-destructive: #ef4444;
+  --color-destructive-foreground: #ffffff;
+
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-info: #0ea5e9;
+
+  --color-border: #e2e8f0;
+  --color-input: #e2e8f0;
+  --color-ring: #3b82f6;
+
+  --color-background: #f8fafc;
+  --color-foreground: #0f172a;
+
+  --color-card: #ffffff;
+  --color-card-foreground: #0f172a;
+
+  /* Refined radii */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+
+  /* Fonts */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  border-width: 0;
+  border-style: solid;
+  border-color: var(--color-border);
+}
+
+html, body {
+  padding: 0;
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Web font fallback + tabular numbers for numeric columns */
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* ---------- Scrollbars ---------- */
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-thumb { background: #d4d4d8; border-radius: 8px; border: 2px solid transparent; background-clip: content-box; }
+*::-webkit-scrollbar-thumb:hover { background: #a1a1aa; border: 2px solid transparent; background-clip: content-box; }
+*::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------- Buttons ---------- */
+@utility btn-base {
+  @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg
+         transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2
+         disabled:opacity-50 disabled:pointer-events-none select-none cursor-pointer;
+}
+@utility btn-primary {
+  @apply btn-base bg-primary text-white shadow-sm shadow-primary/20 hover:bg-primary-dark active:scale-[.99];
+}
+@utility btn-secondary {
+  @apply btn-base bg-white text-secondary-foreground border border-border shadow-sm hover:bg-muted active:scale-[.99];
+}
+@utility btn-danger {
+  @apply btn-base bg-destructive text-destructive-foreground shadow-sm hover:bg-red-600 active:scale-[.99];
+}
+@utility btn-ghost {
+  @apply btn-base bg-transparent text-muted-foreground hover:bg-muted hover:text-foreground;
+}
+
+/* ---------- Dialogs ---------- */
+/*
+ * The create/edit dialogs fade in and lift a few pixels. Keeping the motion
+ * short means the form is usable immediately instead of waiting for an
+ * animation to finish.
+ */
+@keyframes overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes panel-in {
+  from { opacity: 0; transform: translateY(10px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.modal-overlay { animation: overlay-in .15s ease-out; }
+.modal-panel { animation: panel-in .18s cubic-bezier(.2, .8, .3, 1); }
+@media (prefers-reduced-motion: reduce) {
+  .modal-overlay, .modal-panel { animation: none; }
+}
+
+/* ---------- Cards ---------- */
+@utility card {
+  @apply bg-white rounded-xl border border-border shadow-[0_1px_2px_rgba(16,24,40,.06),0_1px_3px_rgba(16,24,40,.06)];
+}
+@utility card-hover {
+  @apply transition-all duration-200 hover:shadow-[0_4px_12px_rgba(16,24,40,.08)];
+}
+
+/* ---------- Inputs ---------- */
+@utility input {
+  /* 38px tall: comfortable to hit, tight enough to keep long forms short. */
+  @apply w-full px-3 py-2 text-sm rounded-lg border border-input
+         bg-white text-foreground placeholder:text-muted-foreground/70
+         focus:outline-none focus:ring-2 focus:ring-ring/30 focus:border-ring
+         transition-colors disabled:opacity-50 disabled:bg-muted;
+}
+
+/* ---------- Badges ---------- */
+@utility badge {
+  @apply inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium rounded-full;
+}
+@utility badge-green { @apply badge bg-emerald-50 text-emerald-700; }
+@utility badge-red { @apply badge bg-red-50 text-red-700; }
+@utility badge-amber { @apply badge bg-amber-50 text-amber-700; }
+@utility badge-blue { @apply badge bg-blue-50 text-blue-700; }
+@utility badge-gray { @apply badge bg-slate-100 text-slate-600; }
+
+/* ---------- Attention (danger blink) ---------- */
+/*
+ * Low-stock and out-of-stock need to catch the eye without being annoying, so
+ * the card glows red on a slow two-second beat. Respects reduced-motion.
+ */
+@keyframes danger-blink {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+  50% { box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.45), 0 0 14px rgba(220, 38, 38, 0.35); }
+}
+.blink-danger {
+  animation: danger-blink 1.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .blink-danger { animation: none; }
+}
+
+/* ---------- Misc ---------- */
+@utility section-title { @apply text-lg font-semibold text-foreground; }
+@utility page-title { @apply text-xl font-semibold text-foreground tracking-tight; }
+@utility muted { @apply text-sm text-muted-foreground; }
+
+/* ---------- Thermal receipt printing (58mm & 80mm paper) ---------- */
+#thermal-print-root {
+  display: none;
+}
+
+.thermal-paper {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  box-sizing: border-box;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+@media print {
+  /*
+   * Paper size and page bounds are set dynamically at print time (see ReceiptModal)
+   * to support both 58mm and 80mm rolls without cutting off edges or leaving large blanks.
+   *
+   * IMPORTANT: every rule that affects the receipt HEIGHT (font sizes, side
+   * paddings, widths, line-height) is injected by ReceiptModal at print time
+   * and is used to MEASURE the page height first. Nothing in this block may
+   * override that typography: if the printed receipt renders even slightly
+   * taller than the measured one (wider padding = more wrapped lines), the
+   * last lines spill onto a second page.
+   */
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    width: 100% !important;
+  }
+
+  /* Only the receipt reaches the printer. */
+  body > #root {
+    display: none !important;
+  }
+
+  #thermal-print-root {
+    display: block !important;
+    position: static !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    width: 100% !important;
+    background: #ffffff !important;
+  }
+
+  /* Ink only: black text and borders. No typography here — see the note above. */
+  #thermal-print-root .thermal-paper {
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+  }
+
+  #thermal-print-root .thermal-paper * {
+    color: #000000 !important;
+    border-color: #000000 !important;
+    background: transparent !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
